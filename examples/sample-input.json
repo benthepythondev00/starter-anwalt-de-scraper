@@ -1,0 +1,13 @@
+{
+  "city": "Berlin",
+  "practiceArea": "familienrecht",
+  "specialistOnly": false,
+  "fetchDetails": false,
+  "maxResults": 3,
+  "delaySeconds": 1.5,
+  "proxyConfiguration": {
+    "useApifyProxy": true,
+    "apifyProxyGroups": ["RESIDENTIAL"],
+    "apifyProxyCountry": "DE"
+  }
+}

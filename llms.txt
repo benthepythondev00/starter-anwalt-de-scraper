@@ -1,0 +1,54 @@
+# Anwalt.de Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Anwalt.de Scraper Apify Actor. Scrapes German lawyer profiles from anwalt.de by city and practice area as structured JSON with slug, url, title, name, is_specialist, law_firm, address, phone, practice_areas, rating, review_count, distance_km, last_review_excerpt, search_city, search_practice_area, scraped_at and optional email, website, bio, all_practice_areas, languages plus derived profile_key, primary_practice_area, practice_area_count, has_phone, has_address, has_email, has_website, phone_digits, email_domain, website_host, postal_code, rating_band, has_details and run totals. Live sample run returned 3 rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/anwalt-de-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~anwalt-de-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.025 per lawyer ($25.00 per 1,000 lawyers); Bronze $0.0225; Silver $0.02125; Gold $0.02 ($20.00 per 1,000 from the Store page); Platinum $0.01875; Diamond $0.0175
+- Limits: city and practiceArea or startUrls; specialistOnly; fetchDetails; maxResults 0 to 5000 with default and prefill 3; build 1.0.10 treats maxResults 0 as 100 rows; delaySeconds 0.5 to 10 with default 1.5; up to 50 result pages per start URL; zero-row run saves no sentinel row in build 1.0.10, the starter still filters a no_results sentinel defensively
+- Source: curl-cffi Chrome TLS impersonation, homepage cookie warm-up, German residential proxy by default, card parser plus optional profile detail fetch; no headless browser and no anwalt.de login
+- Detail fields: email, website, bio, all_practice_areas, languages (only when fetchDetails is true and publicly listed)
+- Output: slug, url, title, name, is_specialist, law_firm, address, phone, practice_areas, rating, review_count, distance_km, last_review_excerpt, search_city, search_practice_area, scraped_at, email, website, bio, all_practice_areas, languages
+- Derived fields: profile_key, primary_practice_area, practice_area_count, has_phone, has_address, has_email, has_website, phone_digits, email_domain, website_host, postal_code, rating_band, search_city_key, search_practice_area_key, has_details, records_returned, unique_profiles, specialist_count, with_phone_count, with_address_count, with_email_count, with_website_count, with_rating_count, with_details_count, avg_rating, total_reviews, unique_firms, unique_search_cities, practice_area_rows, top_practice_area
+- Last verified: 2026-12-17 against live actor TTswceWAOotpPWkvl, build 1.0.10 (240t8LDbC9iQf3uIH), live run pZgcwNRNrLzt8KzGB (dataset URkCEHzB0nyr5Sf4a)
+
+## Files
+
+- python/anwalt_cli.py: Python 3.9+ CLI, zero dependencies
+- node/anwalt_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run pZgcwNRNrLzt8KzGB on 2026-12-17
+- skills/anwalt-de-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, source behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"city":"Berlin","practiceArea":"familienrecht","specialistOnly":false,"fetchDetails":false,"maxResults":3,"delaySeconds":1.5,"proxyConfiguration":{"useApifyProxy":true,"apifyProxyGroups":["RESIDENTIAL"],"apifyProxyCountry":"DE"}}
+
+## Output fields
+
+slug, url, title, name, is_specialist, law_firm, address, phone, practice_areas, rating, review_count, distance_km, last_review_excerpt, search_city, search_practice_area, scraped_at, email, website, bio, all_practice_areas, languages. The starter adds profile_key, primary_practice_area, practice_area_count, has_phone, has_address, has_email, has_website, phone_digits, email_domain, website_host, postal_code, rating_band, search_city_key, search_practice_area_key, has_details, records_returned, unique_profiles, specialist_count, with_phone_count, with_address_count, with_email_count, with_website_count, with_rating_count, with_details_count, avg_rating, total_reviews, unique_firms, unique_search_cities, practice_area_rows and top_practice_area.
+
+## Example commands
+
+python3 python/anwalt_cli.py --city Berlin --practice-area familienrecht --max-results 3 --output lawyers.json --csv lawyers.csv
+node node/anwalt_cli.mjs --city Hamburg --practice-area arbeitsrecht --specialist-only --fetch-details --max-results 10 --output lawyers.json --csv lawyers.csv
+python3 python/anwalt_cli.py --start-url "https://www.anwalt.de/anwaelte?ort=Berlin&rechtsgebiet=familienrecht" --max-results 5
+python3 python/anwalt_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + rows * $0.025 and requests memory=512, where rows is maxResults (100 when maxResults is 0). With the default input (3 lawyers) the worst-case cap is $0.07505; one lawyer caps at $0.02505; ten lawyers cap at $0.25005; 100 lawyers cap at $2.50005; 5000 lawyers cap at $125.00005. Apify charges only for events actually recorded. Use --dry-run to inspect the request before spending.
+
+## Limits and data rights
+
+The Actor searches anwalt.de by city and practice area or startUrls, paginates up to 50 result pages per start URL, parses lawyer cards heuristically and optionally visits profiles for email, website, bio, all_practice_areas and languages. Optional fields can be null or missing on individual rows. Build 1.0.10 treats maxResults 0 as 100 rows. The Actor does not solve captchas, log in, return full reviews or guarantee complete city coverage. Output includes personal data; establish a GDPR lawful basis, collect only what you need, honor opt-outs and do not use rows for unsolicited marketing. Keep the run ID, dataset ID and observation time with reused rows. Independent MIT-licensed starter, not an official Apify or anwalt.de product.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/anwalt-de-scraper. Independent MIT-licensed starter, not an official Apify product.

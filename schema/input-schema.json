@@ -1,0 +1,82 @@
+{
+  "title": "Anwalt.de Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "city": {
+      "title": "City (Ort)",
+      "type": "string",
+      "description": "German city to search lawyers in (e.g., 'Berlin', 'M\u00fcnchen', 'Hamburg'). Leave empty for nationwide.",
+      "editor": "textfield",
+      "example": "Berlin",
+      "default": "Berlin",
+      "prefill": "Berlin"
+    },
+    "practiceArea": {
+      "title": "Practice Area (Rechtsgebiet)",
+      "type": "string",
+      "description": "Specific legal practice area slug as used on anwalt.de (e.g., 'familienrecht', 'arbeitsrecht', 'strafrecht', 'mietrecht'). Leave empty for all.",
+      "editor": "textfield",
+      "example": "familienrecht",
+      "default": "familienrecht",
+      "prefill": "familienrecht"
+    },
+    "specialistOnly": {
+      "title": "Only Fachanw\u00e4lte (Specialists)",
+      "type": "boolean",
+      "description": "Only include certified specialists (Fachanwalt).",
+      "default": false
+    },
+    "startUrls": {
+      "title": "Start URLs (alternative)",
+      "type": "array",
+      "description": "Direct anwalt.de search URLs (overrides city + practiceArea).",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "https://www.anwalt.de/anwaelte?ort=Berlin&rechtsgebiet=familienrecht"
+      ]
+    },
+    "fetchDetails": {
+      "title": "Fetch Detail Pages",
+      "type": "boolean",
+      "description": "Visit each lawyer's profile for full bio, email, website, full address, all reviews. Slower but much richer data.",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum lawyers to scrape (0 = unlimited).",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 3,
+      "editor": "number",
+      "prefill": 3
+    },
+    "delaySeconds": {
+      "title": "Delay Between Requests (s)",
+      "type": "number",
+      "description": "Polite delay between HTTP requests.",
+      "minimum": 0.5,
+      "maximum": 10,
+      "default": 1.5,
+      "editor": "number"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Proxy settings. Apify DE proxy recommended.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "DE"
+      }
+    }
+  },
+  "required": []
+}

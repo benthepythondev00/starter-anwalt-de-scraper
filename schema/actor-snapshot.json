@@ -1,0 +1,86 @@
+{
+  "actor": {
+    "id": "TTswceWAOotpPWkvl",
+    "fullName": "benthepythondev/anwalt-de-scraper",
+    "title": "⚖️ Anwalt.de Scraper - German Lawyer Leads & Contacts",
+    "url": "https://apify.com/benthepythondev/anwalt-de-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.025,
+      "BRONZE": 0.0225,
+      "SILVER": 0.02125,
+      "GOLD": 0.02,
+      "PLATINUM": 0.01875,
+      "DIAMOND": 0.0175
+    }
+  },
+  "storeOffer": "from $20.00 / 1,000 lawyers",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 4096
+  },
+  "source": {
+    "maxResultsDefault": 3,
+    "maxResultsMin": 0,
+    "maxResultsMax": 5000,
+    "zeroMaxResultsFallback": 100,
+    "delaySecondsDefault": 1.5,
+    "delaySecondsMin": 0.5,
+    "delaySecondsMax": 10,
+    "pageLimit": 50,
+    "defaultProxyConfiguration": {
+      "useApifyProxy": true,
+      "apifyProxyGroups": [
+        "RESIDENTIAL"
+      ],
+      "apifyProxyCountry": "DE"
+    },
+    "detailFields": [
+      "email",
+      "website",
+      "bio",
+      "all_practice_areas",
+      "languages"
+    ]
+  },
+  "sampleRun": {
+    "runId": "pZgcwNRNrLzt8KzGB",
+    "datasetId": "URkCEHzB0nyr5Sf4a",
+    "input": {
+      "city": "Berlin",
+      "practiceArea": "familienrecht",
+      "specialistOnly": false,
+      "fetchDetails": false,
+      "maxResults": 3,
+      "delaySeconds": 1.5,
+      "proxyConfiguration": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "DE"
+      }
+    },
+    "startedAt": "2026-12-17T11:35:08.739Z",
+    "finishedAt": "2026-12-17T11:35:49.663Z",
+    "status": "SUCCEEDED",
+    "buildId": "240t8LDbC9iQf3uIH",
+    "buildNumber": "1.0.10",
+    "rows": 3,
+    "chargedEventCounts": {
+      "apify-default-dataset-item": 3,
+      "apify-actor-start": 1
+    }
+  },
+  "verifiedAt": "2026-12-17"
+}
